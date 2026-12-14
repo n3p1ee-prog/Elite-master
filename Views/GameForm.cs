@@ -1,5 +1,6 @@
 ﻿using EliteGalactic.Controllers;
 using EliteGalactic.Models;
+using EliteGalactic.Services;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -16,7 +17,7 @@ namespace EliteGalactic.Views
         private readonly HashSet<Keys> pressedKeys = new HashSet<Keys>();
         private readonly Stopwatch stopwatch = new Stopwatch();
         private readonly Timer timer = new Timer();
-
+        private int displayedHealth;
         private readonly Image backgroundImage;
         private readonly Image shipImage;
         private readonly Image enemyImage;
@@ -27,7 +28,25 @@ namespace EliteGalactic.Views
         public event EventHandler MenuClicked;
         private readonly Image bulletImage;
 
-        public GameController Controller { get; set; }
+        private GameController controller;
+
+        public GameController Controller
+        {
+            get => controller;
+            set
+            {
+                controller = value;
+                if (controller != null)
+                {
+                    displayedHealth = controller.Player.Health;
+                    controller.Player.HealthChanged += newHealth =>
+                    {
+                        displayedHealth = newHealth;
+                        Invalidate();
+                    };
+                }
+            }
+        }
 
         public GameForm()
         {
@@ -75,7 +94,6 @@ namespace EliteGalactic.Views
             Invalidate();
         }
 
-        // Останавливает игровой цикл и показывает кнопку возврата в меню
         public void ShowGameOver()
         {
             timer.Stop();
@@ -104,7 +122,7 @@ namespace EliteGalactic.Views
             var waveText = "Волна:" + Controller.CurrentWave + " из " + GameController.WaveCount;
             paint.Graphics.DrawString(waveText, waveFont, Brushes.White, 10, 10);
 
-            var hp = "Здоровье: " + Controller.Player.Health;
+            var hp = "Здоровье: " + displayedHealth;
             paint.Graphics.DrawString(hp, waveFont, Brushes.White, 10, 50);
 
             var score = "Очки: " + Controller.Player.Money;
@@ -135,7 +153,7 @@ namespace EliteGalactic.Views
             string slowMoText;
             if (Controller.IsSlowMoActive)
             {
-                slowMoText = $"Замедление: {Controller.SlowMoCooldownLeft:0.0}с";
+                slowMoText = $"Замедление: {Controller.SlowMoTimeLeft:0.0}с";
             }
             else if (Controller.SlowMoCooldownLeft > 0)
             {

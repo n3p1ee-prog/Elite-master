@@ -11,7 +11,7 @@ namespace EliteGalactic.Models
         public const float DefaultHeight = 49;
         
         private const int BurstShots = 3;
-        private const float ShotDelayMin = 0.2f;   
+        private const float ShotDelayMin = 0.2f;
         private const float ShotDelayMax = 0.6f;
         private const float BurstDelayMin = 2.0f; 
         private const float BurstDelayMax = 5.0f;

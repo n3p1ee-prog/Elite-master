@@ -1,11 +1,8 @@
 ﻿using System;
 using System.IO;
 
-namespace EliteGalactic.Controllers
+namespace EliteGalactic.Services
 {
-    // Хранит купленные в магазине улучшения (файл upgrades.txt):
-    // строка 1 — куплено ли «Тройной выстрел» (1/0)
-    // строка 2 — куплено ли «Дополнительное HP» (1/0)
     public static class UpgradeStorage
     {
         private const string TripleShotKey = "triple_shot";

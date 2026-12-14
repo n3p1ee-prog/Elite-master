@@ -1,7 +1,7 @@
 ﻿using System;
 using System.IO;
 
-namespace EliteGalactic.Controllers
+namespace EliteGalactic.Services
 {
     // Сохраняет и читает очки
     public static class Score
